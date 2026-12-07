@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin: 20px;
+        }
+
+        h2 {
+            margin-top: 35px;
+        }
+
+        /* CALCULATOR */
+
+        .calculator {
+            width: 210px;
+            margin: auto;
+        }
+
+        #display {
+            width: 210px;
+            height: 40px;
+            box-sizing: border-box;
+            background-color: #ffe69a;
+            border: 4px solid #444;
+            font-size: 20px;
+            text-align: left;
+            padding-left: 7px;
+            margin-bottom: 5px;
+        }
+
+        .clear {
+            width: 210px;
+            height: 38px;
+            background-color: #ffe69a;
+            border: 4px solid #444;
+            font-size: 17px;
+            margin-bottom: 3px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3px;
+        }
+
+        .buttons button {
+            height: 29px;
+            background-color: #ffe69a;
+            border: 4px solid #444;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* PASSWORD CHECK */
+
+        .password input {
+            width: 300px;
+            padding: 10px;
+            margin: 3px;
+            font-size: 16px;
+        }
+
+        #passwordResult {
+            font-weight: bold;
+        }
+
+        /* MARKSHEET */
+
+        .marksheet input {
+            width: 300px;
+            padding: 10px;
+            margin: 3px;
+            font-size: 16px;
+        }
+
+        input::-webkit-inner-spin-button,
+        input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Task</h1>
+
+
+    <!-- CALCULATOR -->
+
+    <h2>Calculator</h2>
+
+    <div class="calculator">
+
+        <input type="text" id="display" readonly>
+
+        <br>
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+
+        <div class="buttons">
+
+            <button onclick="add('7')">7</button>
+            <button onclick="add('8')">8</button>
+            <button onclick="add('9')">9</button>
+            <button onclick="add('*')">*</button>
+
+            <button onclick="add('4')">4</button>
+            <button onclick="add('5')">5</button>
+            <button onclick="add('6')">6</button>
+            <button onclick="add('-')">-</button>
+
+            <button onclick="add('1')">1</button>
+            <button onclick="add('2')">2</button>
+            <button onclick="add('3')">3</button>
+            <button onclick="add('+')">+</button>
+
+            <button onclick="add('0')">0</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="add('/')">/</button>
+            <button onclick="add('%')">%</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PASSWORD CHECK -->
+
+    <h2>Password Check</h2>
+
+    <div class="password">
+
+        <input type="text" id="password"
+        placeholder="Enter your PASSWORD"
+        oninput="checkPassword()">
+
+        <br>
+
+        <input type="text" id="confirm"
+        placeholder="Confirm PASSWORD"
+        oninput="checkPassword()">
+
+        <p id="passwordResult"></p>
+
+    </div>
+
+
+    <!-- MARKSHEET -->
+
+    <h2>Marksheet</h2>
+
+    <div class="marksheet">
+
+        <input type="number" id="physical"
+        placeholder="Enter PHYSICAL Marks">
+
+        <br>
+
+        <input type="number" id="chemistry"
+        placeholder="Enter CHEMISTRY Marks">
+
+        <br>
+
+        <input type="number" id="english"
+        placeholder="Enter ENGLISH Marks">
+
+        <br>
+
+        <input type="number" id="urdu"
+        placeholder="Enter URDU Marks">
+
+        <br>
+
+        <input type="number" id="total"
+        placeholder="Enter TOTAL MARKS">
+
+        <br>
+
+        <button onclick="calculateMarks()">Submit</button>
+
+        <p id="marksResult"></p>
+
+    </div>
+
+
+    <script>
+
+        // CALCULATOR
+
+        function add(value) {
+
+            document.getElementById("display").value += value;
+
+        }
+
+        function clearDisplay() {
+
+            document.getElementById("display").value = "";
+
+        }
+
+        function calculate() {
+
+            let expression = document.getElementById("display").value;
+
+            try {
+
+                if (!/^[0-9+\-*/%.() ]+$/.test(expression)) {
+                    throw new Error("Invalid");
+                }
+
+                let answer = eval(expression);
+
+                if (!Number.isFinite(answer)) {
+                    throw new Error("Invalid");
+                }
+
+                document.getElementById("display").value = answer;
+
+            }
+
+            catch {
+
+                document.getElementById("display").value = "Error";
+
+            }
+
+        }
+
+
+        // PASSWORD CHECK
+
+        function checkPassword() {
+
+            let password = document.getElementById("password").value;
+
+            let confirm = document.getElementById("confirm").value;
+
+            let result = document.getElementById("passwordResult");
+
+            if (password == "" || confirm == "") {
+
+                result.innerHTML = "";
+
+            }
+
+            else if (password == confirm) {
+
+                result.innerHTML = "Correct";
+                result.style.color = "green";
+
+            }
+
+            else {
+
+                result.innerHTML = "Incorrect";
+                result.style.color = "red";
+
+            }
+
+        }
+
+
+        // MARKSHEET
+
+        function calculateMarks() {
+
+            let physical = Number(document.getElementById("physical").value);
+
+            let chemistry = Number(document.getElementById("chemistry").value);
+
+            let english = Number(document.getElementById("english").value);
+
+            let urdu = Number(document.getElementById("urdu").value);
+
+            let total = Number(document.getElementById("total").value);
+
+            let obtained = physical + chemistry + english + urdu;
+
+            if (
+                document.getElementById("physical").value == "" ||
+                document.getElementById("chemistry").value == "" ||
+                document.getElementById("english").value == "" ||
+                document.getElementById("urdu").value == "" ||
+                document.getElementById("total").value == "" ||
+                total <= 0 ||
+                obtained > total ||
+                [physical, chemistry, english, urdu].some(mark => mark < 0)
+            ) {
+
+                document.getElementById("marksResult").innerHTML = "";
+
+                return;
+
+            }
+
+            document.getElementById("marksResult").innerHTML = obtained;
+
+        }
+
+    </script>
+
+</body>
+</html>
